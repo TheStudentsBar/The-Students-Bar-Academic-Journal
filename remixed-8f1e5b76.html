@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Student's Bar Academic Journal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:    #0D1B2A;
+      --navy-mid:#142235;
+      --parch:   #F5EFE0;
+      --gold:    #C9A84C;
+      --gold-lt: #E2C97E;
+      --lime:    #B8FF4F;
+      --muted:   #7a8a99;
+      --rule:    1px solid var(--gold);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--navy); color: var(--parch); font-family: 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.7; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: 'Playfair Display', serif; }
+    .mono  { font-family: 'Courier New', monospace; }
+    .rule-double { border: none; border-top: 3px double var(--gold); margin: 0; }
+
+    /* MASTHEAD */
+    .masthead { background: var(--navy); padding: 36px 0 0; text-align: center; border-bottom: 3px double var(--gold); }
+    .masthead-meta { display: flex; justify-content: space-between; align-items: center; font-family: 'Courier New', monospace; font-size: 0.72em; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+    .masthead-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 4.8rem); font-weight: 900; line-height: 1.05; color: var(--parch); letter-spacing: -0.02em; text-transform: uppercase; }
+    .masthead-title span { color: var(--gold); }
+    .masthead-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(0.85rem, 2vw, 1.1rem); color: var(--gold-lt); margin: 10px 0 20px; letter-spacing: 0.04em; }
+    .masthead-lime-bar { background: var(--lime); color: var(--navy); font-family: 'Courier New', monospace; font-size: 0.72em; font-weight: bold; letter-spacing: 0.15em; text-transform: uppercase; padding: 6px 0; }
+
+    /* NAV */
+    nav { background: var(--navy-mid); border-bottom: var(--rule); position: sticky; top: 0; z-index: 100; }
+    nav ul { display: flex; justify-content: center; list-style: none; flex-wrap: wrap; }
+    nav ul li a { display: block; font-family: 'Courier New', monospace; font-size: 0.75em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--parch); text-decoration: none; padding: 16px 22px; border-right: 1px solid rgba(201,168,76,0.2); transition: background 0.2s, color 0.2s; }
+    nav ul li:last-child a { border-right: none; }
+    nav ul li a:hover, nav ul li a.active { background: var(--gold); color: var(--navy); }
+
+    /* SECTIONS */
+    section { padding: 80px 0; }
+    section:nth-child(even) { background: var(--navy-mid); }
+    .section-eyebrow { font-family: 'Courier New', monospace; font-size: 0.72em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); margin-bottom: 10px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; color: var(--parch); line-height: 1.2; margin-bottom: 6px; }
+    .section-rule { width: 60px; height: 3px; background: var(--gold); margin: 16px 0 36px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .about-body p { color: rgba(245,239,224,0.85); margin-bottom: 18px; font-size: 1.05rem; }
+    .about-card { background: rgba(201,168,76,0.07); border: var(--rule); padding: 32px; }
+    .about-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 14px; font-style: italic; }
+    .about-card ul { list-style: none; }
+    .about-card ul li { font-family: 'Courier New', monospace; font-size: 0.82em; letter-spacing: 0.06em; color: var(--parch); padding: 8px 0; border-bottom: 1px solid rgba(201,168,76,0.15); display: flex; align-items: center; gap: 10px; }
+    .about-card ul li::before { content: '§'; color: var(--gold); }
+    .about-card ul li:last-child { border-bottom: none; }
+
+    /* MONTH TABS */
+    .month-tabs { display: flex; border: var(--rule); overflow: hidden; margin-bottom: 40px; flex-wrap: wrap; }
+    .month-tab { font-family: 'Courier New', monospace; font-size: 0.78em; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: var(--muted); border: none; border-right: var(--rule); padding: 12px 22px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .month-tab:last-child { border-right: none; }
+    .month-tab.active, .month-tab:hover { background: var(--gold); color: var(--navy); }
+    .month-content { display: none; }
+    .month-content.active { display: block; }
+
+    /* ARTICLE FULL LAYOUT */
+    .article-wrap { max-width: 780px; margin: 0 auto; }
+    .article-label { font-family: 'Courier New', monospace; font-size: 0.68em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+    .article-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 900; color: var(--parch); line-height: 1.2; margin-bottom: 14px; }
+    .article-byline { font-family: 'Courier New', monospace; font-size: 0.8em; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 6px; }
+    .article-date { font-family: 'Courier New', monospace; font-size: 0.72em; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 32px; }
+    .article-divider { border: none; border-top: 1px solid rgba(201,168,76,0.2); margin: 28px 0; }
+    .article-topics { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+    .topic-pill { font-family: 'Courier New', monospace; font-size: 0.68em; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-lt); padding: 4px 12px; }
+
+    /* ARTICLE BODY */
+    .article-body { font-size: 1.05rem; line-height: 1.85; color: rgba(245,239,224,0.9); }
+    .article-body h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--parch); margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(201,168,76,0.2); }
+    .article-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; font-style: italic; color: var(--gold-lt); margin: 28px 0 10px; }
+    .article-body p { margin-bottom: 18px; }
+    .article-body ol { margin: 0 0 18px 24px; }
+    .article-body ol li { margin-bottom: 10px; }
+    .article-body strong { color: var(--parch); font-weight: 600; }
+    .article-body em { color: var(--gold-lt); font-style: italic; }
+    .article-pullquote { border-left: 3px solid var(--gold); padding: 16px 24px; margin: 32px 0; background: rgba(201,168,76,0.06); }
+    .article-pullquote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--gold-lt); margin: 0; line-height: 1.7; }
+    .article-pullquote cite { display: block; font-family: 'Courier New', monospace; font-size: 0.72em; letter-spacing: 0.08em; color: var(--muted); margin-top: 10px; font-style: normal; }
+    .article-bibliography { margin-top: 40px; padding: 28px; background: rgba(255,255,255,0.02); border: 1px solid rgba(201,168,76,0.15); }
+    .article-bibliography h2 { font-family: 'Courier New', monospace; font-size: 0.78em; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; border: none; padding: 0; }
+    .article-bibliography ol { margin-left: 20px; }
+    .article-bibliography li { font-size: 0.85rem; color: rgba(245,239,224,0.6); margin-bottom: 10px; line-height: 1.6; }
+
+    /* COMING SOON */
+    .coming-soon { text-align: center; padding: 80px 20px; border: 1px dashed rgba(201,168,76,0.25); }
+    .coming-soon-icon { font-size: 2.5rem; margin-bottom: 18px; opacity: 0.4; }
+    .coming-soon h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 10px; }
+    .coming-soon p { font-family: 'Courier New', monospace; font-size: 0.78em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+    /* FOOTER */
+    footer { background: #080f19; border-top: 3px double var(--gold); padding: 40px 0; text-align: center; }
+    .footer-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); letter-spacing: 0.06em; margin-bottom: 10px; }
+    .footer-sub { font-family: 'Courier New', monospace; font-size: 0.72em; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+    .footer-links a { font-family: 'Courier New', monospace; font-size: 0.72em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .masthead-meta { flex-direction: column; gap: 4px; text-align: center; }
+      nav ul li a { padding: 12px 14px; font-size: 0.68em; }
+      .article-body h2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-meta">
+        <span class="mono">Vol. 1 · Issue 1</span>
+        <span class="mono">Est. 2025</span>
+        <span class="mono">Open Access · All Jurisdictions</span>
+      </div>
+      <hr class="rule-double" style="margin-bottom:18px;">
+      <h1 class="masthead-title serif">The <span>Student's Bar</span><br>Academic Journal</h1>
+      <p class="masthead-tagline">Where Legal Scholarship Meets the Timeline</p>
+      <hr class="rule-double" style="margin-top:18px; margin-bottom:0;">
+    </div>
+    <div class="masthead-lime-bar">⚖ Law · Explained Differently · For Everyone ⚖</div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="#about" class="active">§ About</a></li>
+      <li><a href="#articles">§ Weekly Articles</a></li>
+      <li><a href="#research">§ Research Papers</a></li>
+      <li><a href="#interviews">§ Interviews</a></li>
+      <li><a href="#collaborations">§ Collaborations</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-eyebrow">§ 01 — Who We Are</p>
+      <h2 class="section-title serif">About the Journal</h2>
+      <div class="section-rule"></div>
+      <div class="about-grid">
+        <div class="about-body">
+          <p><strong style="color:var(--gold);">The Student's Bar Academic Journal</strong> is the official publication arm of <em>The Student's Bar</em> — a youth education platform dedicated to making law accessible, engaging, and genuinely funny for a generation that learned everything from memes.</p>
+          <p>We believe that legal literacy is a right, not a privilege. From constitutional law to everyday consumer rights, our mission is to decode the jargon, translate the Latin, and explain the courtroom drama in terms anyone can understand — without sacrificing intellectual rigour.</p>
+          <p>This journal is a curated space for long-form thought: articles, peer-reviewed research, candid interviews with legal minds, and collaborations that push the boundaries of how law is taught and discussed in public.</p>
+          <p class="mono" style="color:var(--muted); font-size:0.8em;">"The law is reason, free from passion." — Aristotle.<br>We'll add the passion back.</p>
+        </div>
+        <div class="about-card">
+          <h3>What You'll Find Here</h3>
+          <ul>
+            <li>Original legal analysis and commentary</li>
+            <li>Peer-reviewed research papers</li>
+            <li>Interviews with lawyers, judges &amp; academics</li>
+            <li>Collaborations with orgs &amp; institutions</li>
+            <li>Weekly articles organised by month</li>
+            <li>All content — free, open access, forever</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WEEKLY ARTICLES -->
+  <section id="articles">
+    <div class="container">
+      <p class="section-eyebrow">§ 02 — Published Weekly</p>
+      <h2 class="section-title serif">Weekly Articles</h2>
+      <div class="section-rule"></div>
+
+      <div class="month-tabs">
+        <button class="month-tab active" onclick="switchMonth('june26', this)">June '26</button>
+        <button class="month-tab" onclick="switchMonth('july26', this)">July '26</button>
+        <button class="month-tab" onclick="switchMonth('aug26', this)">Aug '26</button>
+        <button class="month-tab" onclick="switchMonth('sep26', this)">Sep '26</button>
+      </div>
+
+      <!-- ═══ JUNE '26 — FULL ARTICLE ═══ -->
+      <div class="month-content active" id="june26">
+        <div class="article-wrap">
+          <p class="article-label">⚖ International Law · IHL · War Crimes</p>
+          <h1 class="article-title serif">What are War Crimes? Understanding International Humanitarian Law</h1>
+          <p class="article-byline">By Prerit Vyas</p>
+          <p class="article-date mono">June 26, 2026 &nbsp;·&nbsp; Vol. 1, Issue 1 &nbsp;·&nbsp; Open Access</p>
+
+          <div class="article-topics">
+            <span class="topic-pill">International Humanitarian Law</span>
+            <span class="topic-pill">War Crimes</span>
+            <span class="topic-pill">Geneva Conventions</span>
+            <span class="topic-pill">Nuremberg Trials</span>
+            <span class="topic-pill">Rwanda</span>
+            <span class="topic-pill">Paul Kagame</span>
+          </div>
+
+          <hr class="article-divider">
+
+          <div class="article-body">
+
+            <h2>Introduction</h2>
+            <p>The world's history is often quoted as "dark" and the same goes for the topic of "War Crimes". In summary, war crimes are referred to as violations of International Humanitarian Laws (IHLs). As a concept it has existed since centuries — the term's origin is often dated back to a 1906 book on international humanitarian law written by Lassa Oppenheim, it was commonly used after the Nuremberg Trials and made its first appearance in the <em>New York Times</em> in 1921. From the atrocities committed during the dissolution of Yugoslavia in the 1990s to the Civil war in Sudan in the early 2020s, war crimes still remain an important subject in global politics and world history. Therefore it is important to understand International Humanitarian Laws in the broader spectrum. We must also gain insight about problems faced with modern-day prosecution of war crimes along with its outcomes. The article will also explore war crimes in Rwanda and about their nefarious president Paul Kagame.</p>
+
+            <h2>Background</h2>
+            <p>To understand the concept of War Crimes, we must gain foundational knowledge about International Humanitarian Laws (IHLs). IHLs are also referred to as "the law of war" or "the law of armed conflict". IHLs are a body of rules which seeks for humanitarian reasons to limit the effects of armed conflict and aims to protect persons who are not, or are no longer, directly or actively participating in hostilities, and imposes limits on means and methods of warfare. The IHLs were established through multiple treaties through decades with the Geneva Conventions of 1864 and 1949 being a cornerstone, now ratified by all nations.</p>
+
+            <p>It has four basic principles:</p>
+            <ol>
+              <li><strong>Distinction:</strong> There has to be a clear distinction between the armed forces and civilians and objects that will legitimately be attacked and those which are protected from attacks.</li>
+              <li><strong>Military Necessity:</strong> Party/Parties must only use the required degree of force, it cannot be excessive or not otherwise prohibited by the law of armed conflict to achieve the outcome of the conflict. Outcome being complete or partial submission of the enemy at the earliest possible moment with minimum expenditure of resources.</li>
+              <li><strong>Humanity:</strong> Besides the legitimate military purposes, any infliction of harm or destruction that is not necessary to achieve the outcome is prohibited.</li>
+              <li><strong>Proportionality:</strong> The losses resulted from military action should not be excessive in relation to the expected military advantage.</li>
+            </ol>
+
+            <p>These four core principles form the foundation of International Humanitarian Law. The main sources of IHLs are the Geneva Conventions, their Additional Protocols, and customary international laws. Simply explained, the 1949 Geneva Conventions and their Additional Protocols are international treaties which contain rules for restricting brutality in war. They protect people who do not take part in fighting (civilians, sick and workers) and those who can no longer fight (wounded, sick and shipwrecked troops, prisoners of war).</p>
+
+            <p>On the other hand, Customary International Laws (CILs) are basically unwritten, universally binding rules that emerge from consistent and general practices of states, which are followed out of a sense of legal obligation and not courtesy. We had previously referred to war crimes as violations of IHLs, but they are more than that. War crimes refer to serious violations of IHLs that occur during armed conflict committed against both combatants and civilians. In this context, the aim of IHLs were defined as "mitigating the suffering and establishing standards for acceptable conduct in warfare".</p>
+
+            <div class="article-pullquote">
+              <p>"Never think that war, no matter how necessary, nor how justified, is not a crime."</p>
+              <cite>— Ernest Hemingway</cite>
+            </div>
+
+            <h2>Main Analysis</h2>
+
+            <h3>What are the major challenges faced while prosecuting war crimes?</h3>
+            <p>Looking back, after WW2, to prosecute the Nazis an international military tribunal at Nuremberg was set up followed by the famous Nuremberg Trials (1945–1946). The same goes for the case of Yugoslavia where 161 individuals including heads of state and army chiefs were indicted by the International Criminal Tribunal for the former Yugoslavia (ICTY). What people have observed from these cases is that they meet the jurisdictional prerequisites, evidentiary and substantive requirements and the procedural challenges and safeguards required to prosecute these war criminals.</p>
+
+            <p>But is the process of prosecution of said "war crimes" still effective in the 21st century? The prosecution of war crimes has been described as "inherently difficult" due to jurisdictional clashes, severe political interference, and a strict reliance on sovereign states to execute arrests and provide evidence. Granted that these problems existed before as well, but were nowhere as intense as of now. The world has changed a lot over time and so have the relationships between these sovereign states. Combined with the major structural and procedural challenges, this undermines the prosecution of war crimes at both state and domestic levels. Problems such as sovereignty and jurisdiction, lack of political will, evidence collection, and others pose a major challenge to the successful prosecution of war crimes.</p>
+
+            <h3>What is the aftermath of prosecution of major political figures?</h3>
+            <p>War criminals have been prosecuted by different International Tribunals since decades, starting with the first International Tribunal in Nuremberg, and many times major political figures are prosecuted for their crimes. It is a common misconception that Hitler was prosecuted for his crime — in reality he committed suicide before anyone could hold him accountable for his horrific actions.</p>
+
+            <p>Modern-day political figures like Saddam Hussein, Charles Taylor (former president of Liberia) and Slobodan Milošević (former president of Serbia) were convicted for war crimes, crimes against humanity and genocide. However, as history has demonstrated, the reception received by these war criminals differs greatly. This is because countries have always been reluctant to prosecute their own citizens for war crimes and instead consider them heroes — as seen in the case of Ukraine (Bohdan Khmelnytsky, who led an uprising resulting in widespread massacre of Jews) and Turkey (Talaat Pasha, architect of the Armenian Genocide). On the other hand, countries like Germany, Sudan, France and even some Balkan states have convicted war criminals either at the domestic level or the International level. Convicts have been sentenced to either life imprisonment or the death penalty.</p>
+
+            <h3>Rwanda: A country drowning in conflict</h3>
+            <p>Although Rwanda is engaged in a conflict with the Democratic Republic of Congo which has turned into a major geopolitical crisis, the country itself is politically stable and safe for residents and travellers. However, just a little over three decades ago, a civil war had broken out in Rwanda which was fought between the Rwandan Armed Forces (the country's government) and the rebel Rwandan Patriotic Front (RPF). The war rose from long-running tensions between the Hutu and Tutsi groups within the Rwandan population.</p>
+
+            <p>As of 2026, Rwanda's president Paul Kagame is often described as "the greatest war criminal" who is currently in power. But why so? Kagame is often praised for stopping the 1994 Rwandan Genocide, however he has been accused of several war crimes. The RPF, led by Kagame, has been documented by several human rights organisations as carrying out the systemic massacre of Hutu civilians as they took over the country. A 1994 UN report by Robert Gersony detailed systematic killings and large-scale atrocities against Hutus by the RPF — a report that was subsequently suppressed by the UN to avoid destabilising the new government.</p>
+
+            <p>A mix of constitutional amendments, alleged political suppression and widespread public support due to his prioritisation of national development has allowed Paul Kagame to remain in power. Though Kagame himself has never officially been convicted of war crimes, the International Criminal Tribunal of Rwanda successfully prosecuted major political leaders responsible for the Rwandan Genocide along with government officials and militia. The country's history has been complex and difficult to say the least — it has gone through a civil war, had mass genocide committed, and even right now it is engaged in a regional geopolitical conflict. However it has made commendable strides in stabilising and modernising its economy, improving public health and reducing poverty.</p>
+
+            <h2>Synthesis of Findings</h2>
+            <p>"War Crimes", though an old concept, is not obsolete and remains a vital topic of discussion in the 21st century. It plays an important role in IHLs, which in itself are important for limiting the effects of armed conflict. The Geneva Conventions are an important aspect of IHLs which are key to restricting brutality in wars. In addition to this, the existence of Customary International Law has helped create a sense of legal obligation among different sovereign states.</p>
+
+            <p>Prosecution of war criminals has started to show its obstacles and countries are becoming increasingly sovereign — reliance on them to carry out prosecution shows its defects. Add to this the fact that even if they are prosecuted, a conviction is not guaranteed. Reluctancy shown by countries in prosecuting their own citizens for war crimes has led to variability in the outcome of prosecution and the reception received by these alleged "war criminals" by their people. Moving on to Rwanda, a country though advancing still has visible scars from its brutal past. All this information further accredits the relevancy of International Humanitarian Law and the topic of "War Crimes".</p>
+
+            <h2>Conclusion</h2>
+            <p>While International Humanitarian Laws retain their pertinence, the increasing sovereignty of nations combined with the obstacles faced in the prosecution of war criminals highlights the defects in reference to management of war crimes. Variability in the reception received by these "war criminals" differs greatly from one country to another due to a sense of nationalism, with some even being considered as "heroes". International treaties combined with customary international laws have helped prevent and limit the barbarity of war and developed a sense of legal obligation among nations. Rwanda continues to progress though traces of its dark past are still visible — with the country's engagement in a regional geopolitical crisis, its future remains unpredictable.</p>
+
+            <div class="article-pullquote">
+              <p>"International Humanitarian Law protects everyone. When the law is broken, it doesn't need to be fixed — it needs to be enforced."</p>
+              <cite>— Mirjana Spoljaric, President, ICRC</cite>
+            </div>
+
+            <hr class="article-divider">
+
+            <div class="article-bibliography">
+              <h2>Bibliography</h2>
+              <ol>
+                <li>"International Criminal Tribunal for Rwanda." <em>Holocaust Memorial Day Trust</em>, 2026, hmd.org.uk/learn-about-the-holocaust-and-genocides/rwanda/international-criminal-tribunal-for-rwanda/. Accessed 26 June 2026.</li>
+                <li>"International Humanitarian Law and the UK Government." <em>GOV.UK</em>, 4 Apr. 2024, www.gov.uk/government/publications/international-humanitarian-law-and-the-uk-government/. Accessed 26 June 2026.</li>
+                <li>"Paul Kagame." <em>Wikipedia</em>, Wikimedia Foundation, 2 Sept. 2025, en.wikipedia.org/wiki/Paul_Kagame. Accessed 26 June 2026.</li>
+                <li>"Post-conflict Reception of War Criminals." <em>Wikipedia</em>, Wikimedia Foundation, 2 Sept. 2025, en.wikipedia.org/wiki/Post-conflict_reception_of_war_criminals. Accessed 26 June 2026.</li>
+                <li>Fields, Jeffrey. "What Is a War Crime?" Interview by Jim Key and Darrin S. Joy. <em>USC Dornsife</em>, 21 Apr. 2022, dornsife.usc.edu/news/stories/what-is-a-war-crime/. Accessed 26 June 2026.</li>
+                <li>International Committee of the Red Cross. "The Geneva Conventions and Their Commentaries." <em>ICRC</em>, 2026, www.icrc.org/en/law-and-policy/geneva-conventions-and-their-commentaries. Accessed 26 June 2026.</li>
+                <li>International Committee of the Red Cross. "What Is International Humanitarian Law?" <em>ICRC</em>, 5 July 2022, www.icrc.org/en/document/what-international-humanitarian-law. Accessed 26 June 2026.</li>
+                <li>Morrill, Hanna K. "Challenging Impunity? The Failure of the International Criminal Tribunal for Rwanda to Prosecute Paul Kagame." <em>Brooklyn Journal of International Law</em>, vol. 37, no. 2, 2012, pp. 683–712. Accessed 26 June 2026.</li>
+                <li>Rothe, Dawn. "War Crimes." <em>EBSCO Research Starters</em>, 2024, www.ebsco.com/research-starters/military-history-and-science/war-crimes. Accessed 26 June 2026.</li>
+                <li>Abbas, Muhammed Sher. <em>Challenges To The Successful Prosecution Of War Crimes</em>. January 5, 2021. https://ssrn.com/abstract=3760300. Accessed 26 June 2026.</li>
+              </ol>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- JULY '26 -->
+      <div class="month-content" id="july26">
+        <div class="coming-soon"><div class="coming-soon-icon">📅</div><h3 class="serif">Coming Soon</h3><p>July '26 articles are on their way</p></div>
+      </div>
+      <!-- AUG '26 -->
+      <div class="month-content" id="aug26">
+        <div class="coming-soon"><div class="coming-soon-icon">📅</div><h3 class="serif">Coming Soon</h3><p>August '26 articles are on their way</p></div>
+      </div>
+      <!-- SEP '26 -->
+      <div class="month-content" id="sep26">
+        <div class="coming-soon"><div class="coming-soon-icon">📅</div><h3 class="serif">Coming Soon</h3><p>September '26 articles are on their way</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RESEARCH PAPERS -->
+  <section id="research">
+    <div class="container">
+      <p class="section-eyebrow">§ 03 — Peer-Reviewed</p>
+      <h2 class="section-title serif">Research Papers</h2>
+      <div class="section-rule"></div>
+      <div class="coming-soon"><div class="coming-soon-icon">🔬</div><h3 class="serif">Coming Soon</h3><p>Research papers are currently under review</p></div>
+    </div>
+  </section>
+
+  <!-- 4. INTERVIEWS -->
+  <section id="interviews">
+    <div class="container">
+      <p class="section-eyebrow">§ 04 — Conversations That Matter</p>
+      <h2 class="section-title serif">Interviews</h2>
+      <div class="section-rule"></div>
+      <div class="coming-soon"><div class="coming-soon-icon">🎙</div><h3 class="serif">Coming Soon</h3><p>Interviews are being scheduled and recorded</p></div>
+    </div>
+  </section>
+
+  <!-- 5. COLLABORATIONS -->
+  <section id="collaborations">
+    <div class="container">
+      <p class="section-eyebrow">§ 05 — Partners &amp; Projects</p>
+      <h2 class="section-title serif">Collaborations</h2>
+      <div class="section-rule"></div>
+      <div class="coming-soon"><div class="coming-soon-icon">🤝</div><h3 class="serif">Coming Soon</h3><p>Collaborations are in progress</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p class="footer-title serif">The Student's Bar Academic Journal</p>
+      <p class="footer-sub mono">Vol. 1 · Est. 2025 · Open Access · All Rights Reserved</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#articles">Articles</a>
+        <a href="#research">Research</a>
+        <a href="#interviews">Interviews</a>
+        <a href="#collaborations">Collaborations</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchMonth(id, btn) {
+      document.querySelectorAll('.month-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.month-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav ul li a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+      navLinks.forEach(a => { a.classList.remove('active'); if (a.getAttribute('href') === '#' + current) a.classList.add('active'); });
+    });
+  </script>
+</body>
+</html>
